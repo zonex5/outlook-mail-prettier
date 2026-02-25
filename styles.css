@@ -1,0 +1,22 @@
+/* Anti-flicker: apply only inside message body container */
+div[data-test-id="mailMessageBodyContainer"] div[style*="overflow:hidden" i][style*="padding" i][style*="24px" i][style*="border-left" i][style*="border-right" i] {
+  overflow: auto !important;
+}
+
+/* Increase template width (works for initial 600px templates) */
+div[data-test-id="mailMessageBodyContainer"] div[style*="width:600px" i][style*="margin" i][style*="auto" i] {
+  width: min(1000px, calc(100vw - 48px)) !important;
+  max-width: min(1000px, calc(100vw - 48px)) !important;
+}
+
+/* Also cover cases where width is still a plain 600 without px normalization */
+div[data-test-id="mailMessageBodyContainer"] div[style*="width: 600px" i][style*="margin" i][style*="auto" i],
+div[data-test-id="mailMessageBodyContainer"] div[style*="width:600px" i][style*="margin:0" i] {
+  width: min(1000px, calc(100vw - 48px)) !important;
+  max-width: min(1000px, calc(100vw - 48px)) !important;
+}
+
+/* Prevent inner tables from overflowing container */
+div[data-test-id="mailMessageBodyContainer"] table {
+  max-width: 100% !important;
+}
